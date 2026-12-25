@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="sr-build" content="20261225132939">
+<meta name="sr-build" content="20261225173144">
 <meta charset="utf-8">
 <title>Spirit Royale (beta)</title>
 <meta name="claude:search" content="Spirit Royale (beta) is a two-player tactical board game on an 8 by 8 board. Blue and Red teams of elemental spirits move or attack one spirit per turn, and the last team standing wins. Played by passing one device back and forth. Similar to a chess-like hot-seat strategy game.">
@@ -2167,6 +2167,8 @@ const NEWS=[
  {ts:Date.parse('2026-12-24T10:10:00-06:00'),title:'Vehicular Shrapnel change',body:['Eli Spirit\u2019s Vehicular Shrapnel no longer charges the Super.']},
  {ts:Date.parse('2026-12-24T10:00:00-06:00'),title:'Precise Aim change',body:['Alex Spirit\u2019s Precise Aim no longer adds bonus damage: its pierced attack hits every enemy in the line for the same damage as a normal attack.']},
  {ts:Date.parse('2026-12-24T13:05:00-06:00'),title:'Daily box limit removed',body:['There is no daily limit on buying Resource Boxes, Fragment Boxes or Boost Power Boxes.']},
+ {ts:Date.parse('2026-12-25T18:30:00-06:00'),title:'Ticket and Spirit Box chances lowered',body:['Winning a game online, against the computer or in Mastery League now has a 1 in 10 chance to give you a Spirit Ticket.','Spirit Boxes: the chance to unlock the spirit is lower than before (the exact odds stay hidden).']},
+ {ts:Date.parse('2026-12-25T18:10:00-06:00'),title:'Tickets for spirits you own',body:['Tickets can now drop for any Elite or Exclusive, even ones you already own, and their Spirit Boxes can be opened too. If the box hits for a spirit you already own, you get a Special Ticket (or 30 Spirit Coins if you already hold 3). Otherwise it is 15 Spirit Coins as usual.']},
  {ts:Date.parse('2026-12-25T17:50:00-06:00'),title:'Cheer on the players you spectate',body:['While spectating, you can now send GG, You got this! or Good luck! The players in online games see it as a message from you.']},
  {ts:Date.parse('2026-12-25T17:30:00-06:00'),title:'Cheaper Resource Box, better Spirit Boxes',body:['The Resource Box now costs 20 Spirit Coins.','Spirit Boxes: the chance to unlock the spirit is now better (the exact odds stay hidden).']},
  {ts:Date.parse('2026-12-25T17:10:00-06:00'),title:'Better ticket chances',body:['Winning a game online, against the computer or in Mastery League now has a 3 in 10 chance to give you a Spirit Ticket.']},
@@ -2184,7 +2186,7 @@ const NEWS=[
  {ts:Date.parse('2026-12-25T13:10:00-06:00'),title:'Special Tickets',body:['Resource Boxes can no longer give you a whole Elite or Exclusive spirit. They can now give a Special Ticket, which you can use on any Spirit Box in the Shop instead of that spirit\u2019s own Ticket.']},
  {ts:Date.parse('2026-12-25T12:55:00-06:00'),title:'Angel Spirit can act after her Super',body:['After using her Super, Angel Spirit can now move or attack in the same turn, like other spirits.']},
  {ts:Date.parse('2026-12-25T12:45:00-06:00'),title:'Angel Spirit Super',body:['Angel Spirit is no longer stunned and no longer gets a shield after using her Super.']},
- {ts:Date.parse('2026-12-25T12:30:00-06:00'),title:'Spirit Tickets and Spirit Boxes',body:['The Fragment Box and Fragments are gone. Every Fragment you had was refunded for 15 Spirit Coins.','Winning a game online, against the computer or in Mastery League now has a 3 in 10 chance to give you a Spirit Ticket for a random Elite or Exclusive you have not unlocked. Spirit Tickets can also be found in Resource Boxes, but much less often.','At the bottom of the Shop there are 2 new Spirit Boxes every day (different for every player), each for a random Elite or Exclusive and coloured like its spirit. Redeem a Ticket for that spirit on its box for a chance to unlock it, otherwise you get 15 Spirit Coins. The Boost Power Box is now in the Shop every day.','The game now tells you when a new version is out and asks you to refresh.']},
+ {ts:Date.parse('2026-12-25T12:30:00-06:00'),title:'Spirit Tickets and Spirit Boxes',body:['The Fragment Box and Fragments are gone. Every Fragment you had was refunded for 15 Spirit Coins.','Winning a game online, against the computer or in Mastery League now has a 1 in 10 chance to give you a Spirit Ticket for a random Elite or Exclusive. Spirit Tickets can also be found in Resource Boxes, but much less often.','At the bottom of the Shop there are 2 new Spirit Boxes every day (different for every player), each for a random Elite or Exclusive and coloured like its spirit. Redeem a Ticket for that spirit on its box for a chance to unlock it, otherwise you get 15 Spirit Coins. The Boost Power Box is now in the Shop every day.','The game now tells you when a new version is out and asks you to refresh.']},
  {ts:Date.parse('2026-12-25T09:50:00-06:00'),title:'Spectate any game mode',body:['Friends who are online can now spectate you in any game mode: Mastery League, against the computer, Set Up Game and online games. You need to be signed in.']},
  {ts:Date.parse('2026-12-25T09:25:00-06:00'),title:'Fragment Box price',body:['The Fragment Box now costs 40 Spirit Coins (was 30).']},
  {ts:Date.parse('2026-12-25T09:20:00-06:00'),title:'Angel Spirit fix',body:['Angel Spirit can now always attack an enemy right next to her: the cross of light is then centered on that enemy. This also fixes the case where she could not hit an adjacent enemy when the square 2 blocks away was off the board or blocked.']},
@@ -2753,12 +2755,12 @@ function mAward(n){if(n>0&&xOn())n=Math.floor(n*2);if(n>=0)MST.bonus=mBonus()+n;
 const isUnl=t=>!ELO.includes(t)||FREE.includes(t)||!!(MST.unl&&MST.unl[t]);
 const owned=()=>LOCKABLE.filter(t=>MST.unl&&MST.unl[t]).length;
 const fragNeed=t=>EXC[t]?4:3,fragOf=t=>0,fragPrice=t=>50,unlockCost=t=>1;
-const TK_REFUND=15,TK_WIN=3/10;
+const TK_REFUND=15,TK_WIN=1/10;
 const tkOf=t=>Math.max(0,((MST.tkG&&MST.tkG[t])||0)-((MST.tkU&&MST.tkU[t])||0));
 const tkAdd=t=>{MST.tkG=MST.tkG||{};MST.tkG[t]=(MST.tkG[t]||0)+1};
 const tkUse=t=>{MST.tkU=MST.tkU||{};MST.tkU[t]=(MST.tkU[t]||0)+1};
 const tkTotal=()=>LOCKABLE.reduce((a,t)=>a+tkOf(t),0);
-function tkGive(){const pool=LOCKABLE.filter(t=>!isUnl(t));if(!pool.length)return null;const t=pool[Math.floor(Math.random()*pool.length)];tkAdd(t);return t}
+function tkGive(){const pool=LOCKABLE.slice();if(!pool.length)return null;const t=pool[Math.floor(Math.random()*pool.length)];tkAdd(t);return t}
 function tkWin(){if(CUSTOM||Math.random()>=TK_WIN)return '';const t=tkGive();if(!t)return '';mSave();return ' \u00B7 \uD83C\uDF9F\uFE0F Ticket for '+T[t].n+'! ('+tkOf(t)+' owned)'}
 function fragRefund(){if(MST.st&&MST.st.fgrf)return 0;const n=Object.keys(MST.fg||{}).reduce((a,k)=>a+(MST.fg[k]||0),0);MST.st=MST.st||{};MST.st.fgrf=1;if(n>0){MST.coins=mEarned()+n*TK_REFUND;RFND=n}return 1}
 let RFND=0;
@@ -2849,9 +2851,11 @@ function spToday(){let x=(spDay()*2654435761+spHash(String(myId||spSalt())+'|box
 const spMix=(h,k)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=c=>Math.max(0,Math.min(255,Math.round(c*k)));return 'rgb('+f(r)+','+f(g)+','+f(b)+')'};
 let spMsg={};
 function spRedeem(t,sp2){
-  if(isUnl(t))return;if(sp2){if(stInv()<1)return;RB_ITEMS.stk.rem()}else{if(tkOf(t)<1)return;tkUse(t)}
-  const ex=!!EXC[t],odds=ex?9:8;
-  if(Math.random()<1/odds){MST.unl=MST.unl||{};MST.unl[t]=1;mSave();spMsg[t]='You unlocked '+T[t].n+'!';renderSpBoxes();showResChest({title:'You unlocked '+T[t].n+'!',sub:(ex?'Exclusive':'Elite')+' Spirit',icon:t})}
+  const own=isUnl(t);if(own&&sp2)return;if(sp2){if(stInv()<1)return;RB_ITEMS.stk.rem()}else{if(tkOf(t)<1)return;tkUse(t)}
+  const ex=!!EXC[t],odds=ex?10:9;
+  const hit=Math.random()<1/odds;
+  if(hit&&own){if(stInv()<RB_ITEMS.stk.cap){RB_ITEMS.stk.add();mSave();spMsg[t]='You already own it, so you got a Special Ticket!';renderSpBoxes();showResChest({ic:'\uD83C\uDFAB',title:'Special Ticket',sub:'You already own '+T[t].n+'. A Special Ticket opens any Spirit Box.'})}else{rbCoins(RB_ITEMS.stk.sal);mSave();spMsg[t]='You already own it and your Special Tickets are full, so you got '+RB_ITEMS.stk.sal+' Spirit Coins.';renderSpBoxes();updBal();showResChest({coin:1,title:'+'+RB_ITEMS.stk.sal+' Spirit Coins',sub:'You already own '+T[t].n+' and hold the most Special Tickets you can.'})}}
+  else if(hit){MST.unl=MST.unl||{};MST.unl[t]=1;mSave();spMsg[t]='You unlocked '+T[t].n+'!';renderSpBoxes();showResChest({title:'You unlocked '+T[t].n+'!',sub:(ex?'Exclusive':'Elite')+' Spirit',icon:t})}
   else{rbCoins(TK_REFUND);mSave();spMsg[t]='Not this time: +'+TK_REFUND+' Spirit Coins.';renderSpBoxes();updBal();showResChest({coin:1,title:'+'+TK_REFUND+' Spirit Coins',sub:'The box did not hold '+T[t].n+'.'})}
 }
 function renderSpBoxes(){
@@ -2861,8 +2865,8 @@ function renderSpBoxes(){
     const c=document.createElement('div');c.style.cssText='margin-top:10px;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;color:#fff;border:2.5px solid '+col+';background:linear-gradient(145deg,'+spMix(col,.95)+','+spMix(col,.38)+');box-shadow:0 0 18px '+col+'66';
     const ic=document.createElement('div');ic.style.cssText='background:rgba(255,255,255,.16);border-radius:50%;padding:6px';ic.appendChild(jIcon(t));c.appendChild(ic);
     const h=document.createElement('h3');h.style.cssText='margin:0;text-shadow:0 1px 3px rgba(0,0,0,.6)';h.textContent=T[t].n+' Box';c.appendChild(h);
-    const p=document.createElement('p');p.style.cssText='margin:0;text-shadow:0 1px 3px rgba(0,0,0,.6)';p.textContent=(ex?'Exclusive':'Elite')+' \u00B7 Redeem a Ticket for a chance to unlock it, otherwise '+TK_REFUND+' Spirit Coins. Your tickets: '+n;c.appendChild(p);
-    const b=document.createElement('button');b.className='pri';b.textContent=un?'Already unlocked':n<1?'Needs a '+T[t].n+' Ticket':'Redeem a Ticket';b.disabled=un||n<1;b.onclick=()=>spRedeem(t);c.appendChild(b);
+    const p=document.createElement('p');p.style.cssText='margin:0;text-shadow:0 1px 3px rgba(0,0,0,.6)';p.textContent=(ex?'Exclusive':'Elite')+' \u00B7 Redeem a Ticket for a chance '+(un?'at a Special Ticket (you already own it)':'to unlock it')+', otherwise '+TK_REFUND+' Spirit Coins. Your tickets: '+n;c.appendChild(p);
+    const b=document.createElement('button');b.className='pri';b.textContent=n<1?'Needs a '+T[t].n+' Ticket':'Redeem a Ticket';b.disabled=n<1;b.onclick=()=>spRedeem(t);c.appendChild(b);
     if(!un&&stInv()>0){const b2=document.createElement('button');b2.textContent='\uD83C\uDFAB Use a Special Ticket ('+stInv()+')';b2.onclick=()=>spRedeem(t,1);c.appendChild(b2)}
     if(spMsg[t]){const m=document.createElement('small');m.style.cssText='text-shadow:0 1px 3px rgba(0,0,0,.6);font-weight:700';m.textContent=spMsg[t];c.appendChild(m)}
     w.appendChild(c);
