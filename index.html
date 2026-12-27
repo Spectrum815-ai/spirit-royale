@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="sr-build" content="20261227092923">
+<meta name="sr-build" content="20261227102900">
 <meta charset="utf-8">
 <title>Spirit Royale (beta)</title>
 <meta name="claude:search" content="Spirit Royale (beta) is a two-player tactical board game on an 8 by 8 board. Blue and Red teams of elemental spirits move or attack one spirit per turn, and the last team standing wins. Played by passing one device back and forth. Similar to a chess-like hot-seat strategy game.">
@@ -434,7 +434,9 @@ input{font:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(-
 <div id="invBar" style="display:none"><span id="invTxt"></span><button id="invYes">Join</button><button id="invNo">Decline</button></div>
 <div id="repBox" role="dialog" aria-label="Report a player" style="display:none"><div class="nbox"><h3 id="repWho" style="margin:0"></h3><select id="repReason" aria-label="Reason"><option>Bad language or harassment</option><option>Cheating</option><option>Inappropriate username</option><option>Other</option></select><textarea id="repNote" maxlength="200" rows="3" placeholder="Add details (optional)"></textarea><p id="repMsg" style="margin:0"></p><div class="row"><button class="pri" id="repSend">Send report</button><button id="repCancel">Cancel</button></div></div></div>
 <div id="newsBox" role="dialog" aria-label="News" style="display:none"><div class="nbox"><div class="nhead"><h3>News</h3><button id="newsClose" aria-label="Close news">&#10005;</button></div><div id="newsList"></div></div></div>
-<button id="muteBtn" aria-label="Toggle music" style="position:fixed;left:10px;bottom:10px;z-index:40;border-radius:50%;width:38px;height:38px;padding:0;font-size:18px;display:none"></button><section class="scr show" id="home"><h1>Spirit Royale (beta)</h1><p>Two teams. One board. Defeat every enemy spirit.</p><div class="row"><button class="pri" id="goPlay">Play</button><button class="pri" id="goSocial">Social</button><button class="pri" id="playShop">Shop</button><button class="pri" id="playInv">Inventory</button><button class="pri" id="playJournal">Journal</button><button class="pri" id="goSettings">Settings</button></div><p class="err" id="hErr"></p><div id="acct"></div></section><section class="scr hub" id="hubPlay"><div class="jnav"><button id="hpBack">← Menu</button></div><h2>Play</h2><p>Choose how you want to play.</p><div class="row"><button class="pri" id="playOnline">Play Online</button><button class="pri" id="playAI">Play Computer</button><button class="pri" id="play">Set Up Game</button><button class="pri" id="playMastery">Mastery League</button><button class="pri" id="playReplays">Game Replays</button></div></section><section class="scr hub" id="hubSocial"><div class="jnav"><button id="hsBack">← Menu</button></div><h2>Social</h2><p>Play with friends and see how you rank.</p><div class="row"><button class="pri" id="playFriends">Friends</button><button class="pri" id="playLB">Leaderboard</button></div></section><section class="scr hub" id="hubSettings"><div class="jnav"><button id="hgBack">← Menu</button></div><h2>Settings</h2><p>Your account, badges and game options.</p><div class="row"><button class="pri" id="playAcct">Account</button><button class="pri" id="playBadges">Badges</button></div><p><button id="vsPref" style="font-size:13px;padding:6px 12px"></button></p></section>
+<button id="muteBtn" aria-label="Toggle music" style="position:fixed;left:10px;bottom:10px;z-index:40;border-radius:50%;width:38px;height:38px;padding:0;font-size:18px;display:none"></button><section class="scr show" id="home"><h1>Spirit Royale (beta)</h1><p>Two teams. One board. Defeat every enemy spirit.</p><div class="row"><button class="pri" id="goPlay">Play</button><button class="pri" id="goSocial">Social</button><button class="pri" id="playShop">Shop</button><button class="pri" id="playInv">Inventory</button><button class="pri" id="goInfo">Spirit Info</button><button class="pri" id="goSettings">Settings</button></div><p class="err" id="hErr"></p><div id="acct"></div></section><section class="scr hub" id="hubPlay"><div class="jnav"><button id="hpBack">← Menu</button></div><h2>Play</h2><p>Choose how you want to play.</p><div class="row"><button class="pri" id="playOnline">Play Online</button><button class="pri" id="playAI">Play Computer</button><button class="pri" id="play">Set Up Game</button><button class="pri" id="playMastery">Mastery League</button><button class="pri" id="playReplays">Game Replays</button></div></section><section class="scr hub" id="hubSocial"><div class="jnav"><button id="hsBack">← Menu</button></div><h2>Social</h2><p>Play with friends and see how you rank.</p><div class="row"><button class="pri" id="playFriends">Friends</button><button class="pri" id="playLB">Leaderboard</button></div></section><section class="scr hub" id="hubSettings"><div class="jnav"><button id="hgBack">← Menu</button></div><h2>Settings</h2><p>Your account, badges and game options.</p><div class="row"><button class="pri" id="playAcct">Account</button><button class="pri" id="playBadges">Badges</button></div><p><button id="vsPref" style="font-size:13px;padding:6px 12px"></button></p></section>
+<section class="scr hub" id="hubInfo"><div class="jnav"><button id="hiBack">← Menu</button></div><h2>Spirit Info</h2><p>Read about every spirit, or try one out for yourself.</p><div class="row"><button class="pri" id="playJournal">Journal</button><button class="pri" id="playLearn">Learn</button></div></section>
+<section class="scr" id="learnPick"><div class="jnav"><button id="lpBack">← Spirit Info</button></div><h2>Learn</h2><p>Pick any spirit to try on an open field against a 99 HP Ally Spirit. You can test any spirit, even ones you have not unlocked.</p><div class="mgrid" id="lpGrid"></div></section>
 <section class="scr" id="journal"><div class="jnav"><button id="jback">← Menu</button><span id="jpos"></span></div><div id="journalWrap"><div class="jcard" id="jcard" aria-live="polite"></div></div><div class="jnav"><button id="jprev">← Previous</button><select id="jsel" aria-label="Jump to a spirit"></select><button id="jnext">Next →</button></div></section>
 <section class="scr" id="diff"><h2>Choose difficulty</h2><p>You play against the computer. Blue always moves first.</p><div class="row"><button data-lv="easy">Easy</button><button data-lv="medium">Medium</button><button data-lv="hard">Hard</button></div><p>Easy makes sloppy moves. Medium picks the best move this turn. Hard also looks at how you can answer.</p><button id="dfBack">Back</button></section>
 <section class="scr" id="lobby"><h2>Ranked (online)</h2><p>Two people, two devices. Create a game and share the code, or join a friend's game.</p><p>Create a game and play as</p><div class="row"><button class="bl" id="mkBlue">Blue</button><button class="rd" id="mkRed">Red</button></div><p>or join a game</p><div class="row"><input id="jcode" maxlength="8" placeholder="Code" autocapitalize="characters" autocomplete="off" aria-label="Game code"><button class="pri" id="jgo">Join</button></div><p class="err net" id="lbErr" aria-live="polite"></p><button id="lbBack">Back</button></section>
@@ -466,6 +468,7 @@ input{font:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(-
   <div id="chatRow"><input id="chatIn" maxlength="80" placeholder="Message your opponent" aria-label="Message your opponent"><button id="chatSend">Send</button><button id="repBtn">Report</button></div>
   <div id="specChat"><button data-sc="GG">GG</button><button data-sc="You got this!">You got this!</button><button data-sc="Good luck!">Good luck!</button></div>
   <div id="potRow" style="display:none;text-align:center;margin:6px 0"></div>
+  <div id="learnRow" style="display:none;text-align:center;margin:6px 0"></div>
   <div class="info" id="info"></div>
   <div id="qPanel" class="info" style="display:none"></div>
   <div class="row"><button id="qBtn">Quests</button><button id="skip">Skip turn</button><button id="soulDone" style="display:none">No more Souls (end turn)</button><button id="menu">Main menu</button></div>
@@ -644,6 +647,7 @@ function setup(){
   toasts=[];uz=[];photos=[];jars=[];nukes=[];awSeen=new Set();pend=null;arrays=[];doms=[];seenDoms=new Set();lockId=0;extraLeft=0;contTurn=0;grpDone=null;grpActor=null;bars=[{r:4,c:0},{r:3,c:7}];
   for(const tm of['blue','red'])for(const pk of draft[tm]){const t=pk.t,d=T[t],r=tm==='blue'?7:0,c=pk.c;sp.push({id:++uid,t,team:tm,r,c,sr:r,sc:c,hp:d.hp,max:d.hp,sh:0,fresh:1,fr:0,fb:[],rev:0,chg:t==='eli'?T.eli.cr:0,hum:0,stn:0,hits:0,form:0,rage:0,hot:0,inv:0,amp:0,ahot:0,ace:0,prime:0,sky:0,curse:0,cby:0,lvl:1,dc:0,ph:[],lem:t==='grizzy'?3:0,dice:0,own:0})}
   if(mastery)masterySetup();
+  if(learn)learnSetup();
   xpAwarded=false;
 }
 function moves(s){
@@ -1707,6 +1711,7 @@ function gwWin(){
 }
 function finishCore(){finishCore0();repRec()}
 function finishCore0(){
+  if(learn)learnFix();
   if(settle()){render();if(online)pushOnline();else bcPush();endGame();return}
   if(contTurn){contTurn=0;if(online){pushOnline();render();return}bcPush();if(vsAI){render();aiMaybe();return}render();return}
   if(!SIM&&gwWin()){over=turn;logm+=' Guaranteed Win: '+cap(turn)+' has a main attack that defeats every enemy spirit left, so the game ends.';render();if(online)pushOnline();else bcPush();endGame();return}
@@ -2009,7 +2014,7 @@ function pick(r,c,pref){
 function syncAnim(){try{const b=document.getElementById('board');if(!b||!b.getAnimations)return;b.getAnimations({subtree:true}).forEach(a=>{try{if(a.effect&&a.effect.getComputedTiming().iterations===Infinity)a.startTime=0}catch(e){}})}catch(e){}}
 function render(){awkSync();render0();syncAnim();awkSeen()}
 function render0(){
-  if(SIM)return;potUI();
+  if(SIM)return;potUI();learnUI();
   const bd=$('board');bd.innerHTML='';const freshDom=new Set(doms.filter(d=>!seenDoms.has(d.id)).map(d=>d.id));freshDom.forEach(id=>{seenDoms.add(id);domT[id]=performance.now()});if(freshDom.size)rumble(520);const hSrc=new Set();sp.forEach(h=>{if(h.t==='hunt'){const e=huntSrc(h);if(e){hSrc.add(e.id);h.lk=1}else h.lk=0}});
   for(let i=0;i<8;i++)for(let j=0;j<8;j++){
     const r=flipped?7-i:i,c=flipped?7-j:j,s=at(r,c),q=document.createElement('div');
@@ -2392,6 +2397,7 @@ const NEWS=[
  {ts:Date.parse('2026-12-23T23:30:00-06:00'),title:'Computer coin rewards',body:['Beating the computer now gives more Spirit Coins: 5 on Easy, 10 on Medium and 15 on Hard (before any coin boost).']},
  {ts:Date.parse('2026-12-23T23:00:00-06:00'),title:'Custom Mode',body:['New gamemode toggle: Custom Mode. Turn it on before you create an online game (or play the computer) and you can draft any Elite or Exclusive Spirit and pick any Boost Power for it, whether or not you own it. No XP is gained or lost and no Spirit Coins are earned. Gamemode toggles (Custom, Super Crazy, Speed Crazy, No Boost Powers) now turn red while they are on.']},
  {ts:Date.parse('2026-12-23T22:00:00-06:00'),title:'More Boost Powers and the Boost Power Box',body:['Every Elite and Exclusive now has 2 Boost Powers to choose from (40 in total). Open a spirit in your Inventory to see its screen, then tap Boost Powers to buy and equip them. The new Boost Power Box in the Shop costs 35 Spirit Coins and gives a random Boost Power for a random spirit, and Resource Boxes can now give one too (45 possible rewards). If you get a power for a spirit you have not unlocked yet, it shows up as "1 Boost Power unlocked" on that spirit.']},
+ {ts:Date.parse('2026-12-27T11:00:00-06:00'),title:'New: Spirit Info and Learn',body:['The Journal button is now Spirit Info, which holds the Journal and a new mode called Learn. In Learn you pick any spirit (even ones you have not unlocked) and try it on an open field with no barriers, against a 99 HP Ally Spirit. You start on d1 and the Ally Spirit is on d4.','The Ally Spirit can be Passive (it never moves or attacks, and you get unlimited turns) or Hostile (it moves and attacks and you take turns). Tap the button under the board to switch. You can also Fill Super, Reset the field or Change spirit. Learn gives no XP, Spirit Coins or quest progress, and enemy info is fully visible.']},
  {ts:Date.parse('2026-12-27T09:30:00-06:00'),title:'Bigger Potion storage',body:['You can now store up to 5 Potions instead of 3 (you can still use up to 3 in one Mastery League game).']},
  {ts:Date.parse('2026-12-27T09:20:00-06:00'),title:'New Resource Box odds',body:['The Resource Box now has exactly 55 possible outcomes, and rarer rewards take fewer of them. 1 in 55 each: 100 Spirit Coins, a random Awakening and a Mastery Scroll. 2 in 55 each: 75 Spirit Coins, a Boost Power, a Special Ticket and a Spirit Ticket. 3 in 55 each: 50 Spirit Coins, a Mastery Key, a 2\u00D7 XP Boost and a 2\u00D7 Spirit Coin Boost. 4 in 55 each: 30 Spirit Coins, 20 Spirit Coins and an Ally Spirit. 5 in 55 each: 10 Spirit Coins, 5 Spirit Coins, a Potion and a Ban Emblem.']},
  {ts:Date.parse('2026-12-27T00:10:00-06:00'),title:'Wind Spirit in Mastery League',body:['Wind Spirit now appears in the Mastery League enemy teams, joining the roster right after Heal Spirit, so it shows up in the later levels of every rank.']},
@@ -2462,13 +2468,14 @@ $('newsBtn').onclick=openNews;$('newsClose').onclick=()=>{$('newsBox').style.dis
 $('newsBox').addEventListener('click',e=>{if(e.target===$('newsBox'))$('newsBox').style.display='none'});
 setTimeout(()=>{try{$('newsBtn').style.display='block';updNewsDot()}catch(e){}},0);
 const updXp=()=>{try{$('xpTog').textContent=CUSTOM?'XP: Off (Custom Mode)':'XP: '+(XPON?'On':'Off (no XP, no Spirit Coins)')}catch(e){}};
+let learn=null,learnHost=false;
 const show=id=>{try{DR=null;clearGhosts()}catch(e){}try{updCoins()}catch(e){}
   try{musicScreen(id)}catch(e){}
   try{const h=id==='elite'&&online&&isHost;$('xpRow').style.display=h?'':'none';$('xpNote').style.display=h?'':'none';updXp()}catch(e){}
   try{$('newsBtn').style.display=id==='home'?'block':'none';updNewsDot()}catch(e){}
   try{$('chatRow').style.display=(id==='game'&&online)?'flex':'none';if(id!=='game')$('chatBub').style.display='none';setTimeout(checkInv,0)}catch(e){}
   try{$('homeBg').style.display=(id==='home'||id.slice(0,3)==='hub')?'block':'none'}catch(e){}
-  if(id!=='game'){if(mPrev){CRAZY=mPrev.c;SPEEDX=mPrev.s;CUSTOM=!!mPrev.m;mPrev=null;try{syncCrazy()}catch(e){}}mastery=null}document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('show',s.id===id));try{syncCrazy()}catch(e){}};
+  if(id!=='game'){if(mPrev){CRAZY=mPrev.c;SPEEDX=mPrev.s;CUSTOM=!!mPrev.m;mPrev=null;try{syncCrazy()}catch(e){}}mastery=null;learn=null}document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('show',s.id===id));try{syncCrazy()}catch(e){}};
 function gmBlock(before){
   const d=document.createElement('div');d.className='gm';
   d.innerHTML='<button data-g="c" aria-pressed="false"></button><button data-g="s" aria-pressed="false"></button><button data-g="b" aria-pressed="false"></button><button data-g="m" aria-pressed="false"></button><p>Gamemode toggles. Super Crazy: every Elite gains Super charge at double the rate (2 damage charges 4). Speed Crazy: every spirit in the match gets +1 speed. No Boost Powers: nobody can use Boost Powers this game. Custom Mode: use any Elite or Exclusive and any Boost Power, owned or not. No XP and no Spirit Coins are gained or lost.</p>';
@@ -2487,7 +2494,7 @@ $('play').onclick=()=>{vsAI=false;show('side')};
 $('goPlay').onclick=()=>show('hubPlay');$('goSocial').onclick=()=>show('hubSocial');$('goSettings').onclick=()=>show('hubSettings');
 $('hpBack').onclick=$('hsBack').onclick=$('hgBack').onclick=()=>show('home');
 $('back').onclick=()=>show('hubPlay');
-$('menu').onclick=()=>{if(REPL){repExit();return}if(SPEC){specLeave();return}if(online){if(gameLive&&!over&&!menuArm){menuArm=true;$('menu').textContent='Tap again to forfeit';setTimeout(()=>{menuArm=false;$('menu').textContent='Main menu'},3000);return}menuArm=false;$('menu').textContent='Main menu';leaveRoom();return}vsAI=false;aiToken++;aiBusy=false;SIM=false;animating=false;try{fxClear()}catch(e){}$('end').classList.remove('show');if(mastery){const mm=mastery;openPath(mm.t,mm.s,mm.l)}else show('home')};
+$('menu').onclick=()=>{if(REPL){repExit();return}if(SPEC){specLeave();return}if(online){if(gameLive&&!over&&!menuArm){menuArm=true;$('menu').textContent='Tap again to forfeit';setTimeout(()=>{menuArm=false;$('menu').textContent='Main menu'},3000);return}menuArm=false;$('menu').textContent='Main menu';leaveRoom();return}vsAI=false;aiToken++;aiBusy=false;SIM=false;animating=false;try{fxClear()}catch(e){}$('end').classList.remove('show');if(mastery){const mm=mastery;openPath(mm.t,mm.s,mm.l)}else if(learn)show('hubInfo');else show('home')};
 let excUsed={};const EXC={business:1,eli:1,royal:1,blog:1,grizzy:1};
 let banned=null,banned2=null,banPh=0,shownBans=[],XPON=true,banX=[],embMode=false;
 const isBanned=t=>t===banned||t===banned2||banX.includes(t);
@@ -2699,7 +2706,7 @@ $('dGo').onclick=()=>{
   openDraft();if(online&&dI<dSteps.length)writeRoom({status:'draft',draft:ddObj()})};
 $('passB').onclick=()=>$('pass').classList.remove('show');
 $('soulDone').onclick=()=>{if(over||animating||aiBusy||chain||pend)return;logm='Soul group finished: no more Souls this turn.';grpActor=null;finish()};
-$('skip').onclick=()=>{if(noSkip()&&canDoSomething())return;if(!over&&!animating&&!aiBusy&&!chain&&!pend&&(!online||mySide===turn)&&(!vsAI||mySide===turn)&&!$('pass').classList.contains('show')){logm=cap(turn)+' skipped a turn.';grpActor=null;finish()}};
+$('skip').onclick=()=>{if(!learn&&noSkip()&&canDoSomething())return;if(!over&&!animating&&!aiBusy&&!chain&&!pend&&(!online||mySide===turn)&&(!vsAI||mySide===turn)&&!$('pass').classList.contains('show')){logm=cap(turn)+' skipped a turn.';grpActor=null;finish()}};
 $('again').onclick=()=>{if(SPEC){specLeave();return}if(mastery&&!online){const m=mastery;$('end').classList.remove('show');startMastery(m.t,m.s,m.l);return}if(online){leaveRoom();return}$('end').classList.remove('show');show('side')};
 /* ---------- Computer opponent ---------- */
 let AGG=.15,aiIdle=0,aiLastMat=0;
@@ -2880,6 +2887,7 @@ async function aiExec(a,me,tok){
 }
 async function aiMaybe(){
   if(!vsAI||over||turn===mySide||aiBusy)return;
+  if(learn&&!learn.hostile){setTimeout(()=>{if(learn&&!learn.hostile&&!over&&turn!==mySide&&!aiBusy)finish()},30);return}
   const tok=++aiToken,me=turn;aiBusy=true;
   try{
     render();await sleep(450);if(tok!==aiToken)return;
@@ -3053,7 +3061,7 @@ function qReroll(){
   sl.forEach(w=>{S['q'+day.k+w+'r']=(S['q'+day.k+w+'r']||0)+1});S['qrr'+day.k]=1;mSave();
   try{qRender($('qPanel'));qRender($('shQuests'))}catch(e){}
 }
-const qOK=()=>!SIM&&!CUSTOM&&(online||vsAI);
+const qOK=()=>!SIM&&!CUSTOM&&!learn&&(online||vsAI);
 function qToast(m){try{const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#2b2b3a;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}catch(e){}}
 let qTeam=[];
 function qEnd(won){qEv('game');[...new Set(qTeam)].forEach(t=>{qEv('play_'+t);if(won)qEv('win_'+t)})}
@@ -3180,7 +3188,7 @@ function bxBuy(id){const p=bxInfo(id);if(!p||bxOwn(id))return 'You already own i
 function bxSalvage(id){const p=bxInfo(id);if(!p||!bxOwn(id))return '';MST.bxU=MST.bxU||{};MST.bxU[id]=(MST.bxU[id]||0)+1;MST.coins=mEarned()+BX_SAL;MST.bxE=MST.bxE||{};if(MST.bxE[p.t]===id){const o=bxOwned(p.t)[0];MST.bxE[p.t]=o?o.id:''}mSave();return 'Salvaged '+p.n+' for '+BX_SAL+' Spirit Coins.'}
 function bxEquip(id){const p=bxInfo(id);if(!p||!bxOwn(id))return;MST.bxE=MST.bxE||{};MST.bxE[p.t]=id;mSave()}
 
-const hidE=s=>!SPEC&&(online||vsAI)&&!!mySide&&!!s&&s.team!==mySide;
+const hidE=s=>!SPEC&&!learn&&(online||vsAI)&&!!mySide&&!!s&&s.team!==mySide;
 const bxOf=s=>(!s||NOBX)?'':((BXS[s.team]||{})[(s.cln||s.t==='clone')?'clone':(s.t==='lemming'?'grizzy':s.t)]||'');
 function bxRed(x){
   if(NOBX)return 0;if(x.bxrT>0)return .5;const id=bxOf(x);if(!id)return 0;
@@ -4361,13 +4369,58 @@ function jRender(){
   const mt=jEl('div','jmeta');const top=jEl('div','jmtop');top.appendChild(jEl('b','','Meta score'));top.appendChild(jStars(m.s));top.appendChild(jEl('b','jsc',m.s.toFixed(1)+' / 5'));mt.appendChild(top);
   mt.appendChild(jEl('p','',JVERD(m.s)+'. '+m.line));card.appendChild(mt);
 }
+/* ---------- Spirit Info: Learn ---------- */
+function learnSetup(){
+  const me=sp[sp.length-1];sp=[me];bars=[];
+  sp.push({id:++uid,t:'ally',team:'red',r:4,c:3,sr:4,sc:3,hp:99,max:99,sh:0,fresh:1,fr:0,fb:[],rev:0,chg:0,hum:0,stn:0,hits:0,form:0,rage:0,hot:0,inv:0,amp:0,ahot:0,ace:0,prime:0,sky:0,curse:0,cby:0,lvl:1,dc:0,ph:[],lem:0,dice:0,own:0});
+}
+function learnFix(){
+  const d=sp.find(x=>x.team==='red'&&x.t==='ally');
+  if(d){if(d.hp<30)d.hp=99;d.max=99;return}
+  const spots=[[4,3],[4,4],[4,2],[3,3],[5,3],[3,4],[3,2]],q=spots.find(p=>!sp.some(x=>x.r===p[0]&&x.c===p[1]))||[0,0];
+  sp.push({id:++uid,t:'ally',team:'red',r:q[0],c:q[1],sr:q[0],sc:q[1],hp:99,max:99,sh:0,fresh:1,fr:0,fb:[],rev:0,chg:0,hum:0,stn:0,hits:0,form:0,rage:0,hot:0,inv:0,amp:0,ahot:0,ace:0,prime:0,sky:0,curse:0,cby:0,lvl:1,dc:0,ph:[],lem:0,dice:0,own:0});
+}
+function learnStart(t){
+  mLeave();online=false;vsAI=true;mySide='blue';aiLevel='medium';
+  if(!mPrev)mPrev={c:CRAZY,s:SPEEDX,m:CUSTOM};CRAZY=false;SPEEDX=false;CUSTOM=false;
+  mastery=null;draft={blue:[{t,c:3}],red:[]};learn={t,hostile:learnHost};REP=null;
+  BXS={blue:{},red:{}};excUsed={};aiIdle=0;aiLastMat=0;AGG=.15;
+  setup();show('game');$('end').classList.remove('show');$('pass').classList.remove('show');
+  flipped=false;logm='Learn: '+T[t].n+' on an open field against a 99 HP Ally Spirit.';
+  render();
+}
+function learnUI(){
+  const b=$('learnRow');if(!b)return;
+  if(!learn){b.style.display='none';return}
+  b.style.display='';b.innerHTML='';
+  const mkb=(txt,fn,dis)=>{const x=document.createElement('button');x.textContent=txt;x.disabled=!!dis;x.onclick=fn;b.appendChild(x);return x};
+  const busy=!!animating||aiBusy||turn!==mySide,me=sp.find(x=>x.team==='blue'&&x.t===learn.t);
+  mkb('Ally Spirit: '+(learn.hostile?'Hostile':'Passive'),()=>{learn.hostile=!learn.hostile;learnHost=learn.hostile;logm=learn.hostile?'The Ally Spirit is now hostile: you take turns.':'The Ally Spirit is now passive: it never moves or attacks, and you get every turn.';render()},busy);
+  if(me&&T[learn.t].el)mkb('Fill Super',()=>{me.chg=T[learn.t].cr;render()},busy);
+  mkb('Reset field',()=>learnStart(learn.t),!!animating);
+  mkb('Change spirit',()=>learnPick(),false);
+  const p=document.createElement('p');p.style.cssText='margin:4px 0 0;font-size:13px';
+  p.textContent='Learn: '+(learn.hostile?'the Ally Spirit (99 HP) moves and attacks, and you take turns.':'the Ally Spirit (99 HP) never moves or attacks, so you get unlimited turns.')+' No XP, coins or quests.';
+  b.appendChild(p);
+}
+function renderLearnPick(){
+  const g=$('lpGrid');g.innerHTML='';
+  JORDER.forEach(t=>{
+    const b=document.createElement('button');b.className='mcard';b.appendChild(jIcon(t));
+    const nm=document.createElement('span');nm.textContent=T[t].n;b.appendChild(nm);
+    const sm=document.createElement('small');sm.textContent=(EXC[t]?'Exclusive':ELO.includes(t)?'Elite':'Standard')+' \u00B7 '+String(T[t].k).replace(' \u00B7 Elite','').replace(' \u00B7 Exclusive','');b.appendChild(sm);
+    b.onclick=()=>learnStart(t);g.appendChild(b);
+  });
+}
+function learnPick(){mLeave();vsAI=false;renderLearnPick();show('learnPick')}
+$('goInfo').onclick=()=>show('hubInfo');$('hiBack').onclick=()=>show('home');$('lpBack').onclick=()=>show('hubInfo');$('playLearn').onclick=learnPick;
 function jGo(i,dir){const n=JORDER.length+1;i=Math.max(0,Math.min(n-1,i));if(i===jI&&dir)return;jDir=dir||(i>jI?1:i<jI?-1:0);jI=i;jRender();$('jcard').scrollTop=0;window.scrollTo(0,0)}
 (function(){
   const sel=$('jsel');[['Intro',0]].concat(JORDER.map((t,i)=>[T[t].n,i+1])).forEach(([n,i])=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i?i+'. ':'')+n;sel.appendChild(o)});
   sel.onchange=()=>jGo(+sel.value);
   $('jprev').onclick=()=>jGo(jI-1,-1);$('jnext').onclick=()=>jGo(jI+1,1);
   $('playJournal').onclick=()=>{vsAI=false;show('journal');jI=0;jDir=0;jRender()};
-  $('jback').onclick=()=>show('home');
+  $('jback').onclick=()=>show('hubInfo');
   document.addEventListener('keydown',e=>{if(!$('journal').classList.contains('show'))return;if(e.key==='ArrowRight')jGo(jI+1,1);else if(e.key==='ArrowLeft')jGo(jI-1,-1)});
   let x0=null;const c=$('journalWrap');
   c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
@@ -4534,6 +4587,7 @@ $('repF').onclick=()=>{repStop();repGo(0)};$('repP').onclick=()=>{repStop();repG
 $('repSl').oninput=()=>{repStop();repGo(+$('repSl').value)};
 
 function endGame(){
+  if(learn){const lt=learn.t;learnStart(lt);logm='Your spirit was defeated, so the field was reset.';render();return}
   try{repEnd()}catch(e){}
   bcEnd();
   if(mastery&&!online){mEnd();return}
