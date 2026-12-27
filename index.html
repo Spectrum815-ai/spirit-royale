@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="sr-build" content="20261227102900">
+<meta name="sr-build" content="20261227124947">
 <meta charset="utf-8">
 <title>Spirit Royale (beta)</title>
 <meta name="claude:search" content="Spirit Royale (beta) is a two-player tactical board game on an 8 by 8 board. Blue and Red teams of elemental spirits move or attack one spirit per turn, and the last team standing wins. Played by passing one device back and forth. Similar to a chess-like hot-seat strategy game.">
@@ -648,7 +648,7 @@ function setup(){
   for(const tm of['blue','red'])for(const pk of draft[tm]){const t=pk.t,d=T[t],r=tm==='blue'?7:0,c=pk.c;sp.push({id:++uid,t,team:tm,r,c,sr:r,sc:c,hp:d.hp,max:d.hp,sh:0,fresh:1,fr:0,fb:[],rev:0,chg:t==='eli'?T.eli.cr:0,hum:0,stn:0,hits:0,form:0,rage:0,hot:0,inv:0,amp:0,ahot:0,ace:0,prime:0,sky:0,curse:0,cby:0,lvl:1,dc:0,ph:[],lem:t==='grizzy'?3:0,dice:0,own:0})}
   if(mastery)masterySetup();
   if(learn)learnSetup();
-  xpAwarded=false;
+  xpAwarded=false;gq={tn:0,tk:0,lost:0,dmg:0,one:0,fb:0,std:0,n0:0};
 }
 function moves(s){
   const out=[];
@@ -1024,7 +1024,7 @@ function huntSrc(h){let b=null,m=0,dd=9;for(const e of sp)if(e.team!==h.team){co
 function st(s){let r=st0(s);if(s.cln&&bxOf(s)==='clone1')r=Object.assign({},r,{spd:T.clone.spd});if(s.spb>0)r=Object.assign({},r,{spd:r.spd+1});{const bd=bxSt(s);if(bd)r=Object.assign({},r,{spd:r.spd+bd.spd,dmg:r.dmg+bd.dmg})}r=awSt(s,r);if(s.t==='alex'&&r.dmg>3)r=Object.assign({},r,{dmg:3});if(s.rgm>0&&r.rng>1)r=Object.assign({},r,{rng:r.rng-1});return SPEEDX?Object.assign({},r,{spd:r.spd+1}):r}
 function st0(s){const d=T[s.t];if(s.t==='factory')return{dmg:1,rng:s.rg||0,spd:1};if(s.t==='grizzy')return{dmg:1,rng:(s.lem||0)>0?4:1,spd:1};if(s.t==='blog')return{dmg:1,rng:3,spd:1};if(s.t==='artillery')return{dmg:1,rng:s.lvl>=2?3:2,spd:s.lvl>=4?2:1};if(s.t==='totem')return{dmg:0,rng:2,spd:1};if(s.t==='alien')return{dmg:1+((s.prime||(s.awS&&s.sky>0))?.5:0),rng:4,spd:1};if(s.t==='eli')return s.hum?{dmg:1,rng:3,spd:1}:{dmg:1,rng:2,spd:2};if(s.t==='alex')return{dmg:1+(s.amp||0),rng:3,spd:1};if(s.t==='hunt'){const b=huntBoost(s);return{dmg:1,rng:1+b,spd:1+b}}if(s.t==='volt'){const vd=s.vd||.5;return{dmg:vd,rng:vd>=2?3:2,spd:1}}if(s.t==='business')return{dmg:s.rage>=2?1.5:1,rng:1,spd:1+(s.rage>=1?1:0)};if(s.t==='drill')return s.form?{dmg:2,rng:1,spd:2}:{dmg:1,rng:2,spd:1};if(s.t==='toast')return{dmg:2,rng:s.hits>=2?4:2,spd:2};return d}
 function sqn(r,c){return'abcdefgh'[c]+(8-r)}
-function kb(e,fr,fc){if(!sp.includes(e)||e.inv||e.ace||e.ablk||hov(e))return false;const nr=e.r+Math.sign(e.r-fr),nc=e.c+Math.sign(e.c-fc);if(on(nr,nc)&&!blk(nr,nc)){e.r=nr;e.c=nc;return true}return false}
+function kb(e,fr,fc){if(!sp.includes(e)||e.inv||e.ace||e.ablk||hov(e))return false;const nr=e.r+Math.sign(e.r-fr),nc=e.c+Math.sign(e.c-fc);if(on(nr,nc)&&!blk(nr,nc)){e.r=nr;e.c=nc;if(e.team!==mySide&&qOK())qEv('kbk');return true}return false}
 function canKb(x,tr,tc,s){const nr=x.r+Math.sign(x.r-tr),nc=x.c+Math.sign(x.c-tc);return on(nr,nc)&&(!at(nr,nc)||at(nr,nc)===s)}
 function canKnock(e,fr,fc){return!(e.inv||e.ace||e.ablk||hov(e))&&kbOk(e,fr,fc)}
 function frontLand(s,tr,tc){const dr=Math.sign(tr-s.r),dc=Math.sign(tc-s.c);for(let k=1;k<=8;k++){const r=tr-dr*k,c=tc-dc*k;if(r===s.r&&c===s.c)return[s.r,s.c];if(on(r,c)&&!blk(r,c)&&!at(r,c))return[r,c]}return[s.r,s.c]}
@@ -1254,7 +1254,7 @@ function awkSettle(){
   doms.filter(d=>d.aw&&d.team===turn).forEach(d=>{const r=sp.find(y=>y.id===d.own);if(r&&cheb(r.r,r.c,d.r,d.c)<=1&&r.hp<r.max){r.hp=Math.min(r.max,r.hp+1);logm+=' Royal Retribution: Royal Spirit healed 1 HP.'}});
   doms.filter(d=>d.aw).forEach(d=>sp.filter(x=>x.team!==d.team&&cheb(x.r,x.c,d.r,d.c)<=1&&SD(x).el&&x.chg>0).forEach(x=>{x.chg=0}));
 }
-function doSuper(s,h,na){if(s.team===mySide&&qOK()){qEv('super');qEv('super_'+s.t)}const n0=s.t==='royal'?foes(s):0;curAtk=s;aceMsg='';inSup=true;const aw0=awOn(s)&&!(s.t==='business'&&!na&&animating),pre={hum:s.hum};awVH=[];phAw=aw0&&s.t==='blog'?1:0;try{czRun(()=>{superDealt=0;doSuper0(s,h,na);if(T[s.t].el&&!s.cln&&sp.includes(s)&&superDealt>0)s.chg=Math.max(s.chg,Math.min(T[s.t].cr,Math.round(superDealt*1e4)/1e4))},s);if(aw0&&sp.includes(s)){awkPost(s,h,pre);awkUse(s);awkSync()}if(s.t==='business'&&bxOf(s)==='business2'&&sp.includes(s)){s.bxrT=3;aceMsg+=' It\u2019s just Business: Business Spirit takes 50% less damage for 2 turns.'}}finally{curAtk=null;inSup=false;sp.forEach(q=>q.ablk=0)}if(aceMsg)logm+=aceMsg;}
+function doSuper(s,h,na){if(s.team===mySide&&qOK()){qEv('super');qEv('super_'+s.t);if(online)qEv('osuper')}const n0=s.t==='royal'?foes(s):0;curAtk=s;aceMsg='';inSup=true;const aw0=awOn(s)&&!(s.t==='business'&&!na&&animating),pre={hum:s.hum};awVH=[];phAw=aw0&&s.t==='blog'?1:0;try{czRun(()=>{superDealt=0;doSuper0(s,h,na);if(T[s.t].el&&!s.cln&&sp.includes(s)&&superDealt>0)s.chg=Math.max(s.chg,Math.min(T[s.t].cr,Math.round(superDealt*1e4)/1e4))},s);if(aw0&&sp.includes(s)){awkPost(s,h,pre);awkUse(s);awkSync()}if(s.t==='business'&&bxOf(s)==='business2'&&sp.includes(s)){s.bxrT=3;aceMsg+=' It\u2019s just Business: Business Spirit takes 50% less damage for 2 turns.'}}finally{curAtk=null;inSup=false;sp.forEach(q=>q.ablk=0)}if(aceMsg)logm+=aceMsg;}
 function doSuper0(s,h,na){
   if(s.t==='clone'||s.cln)return cloneSuper(s,h);
   if(s.t==='business'&&!na&&leap(s,h))return;
@@ -1419,7 +1419,7 @@ function doSuper0(s,h,na){
   if(photoPlan.length&&s.t==='blog'){chain={s,photo:1,list:photoPlan.slice(),i:0,from:[s.r,s.c],aw:phAw};hl=photoSq(s).map(q=>({r:q.r,c:q.c,k:'su',e:{r:q.r,c:q.c}}));logm=m+' Place photo 1 of '+photoPlan.length+'.'}
   photoPlan=[];render();
 }
-function kill(x){if(!sp.includes(x))return;if(x.team!==mySide&&x.t!=='wisp'&&x.t!=='lemming'&&qOK()){qEv('kill');qEv('kill_'+x.t)}bxKill(x);if(x.t==='wisp'&&x.awk){const so=sp.find(y=>y.id===x.own);if(so)so.hp=Math.min(so.max,Math.round((so.hp+.5)*100)/100)}sp=sp.filter(s=>s!==x);sp.forEach(h=>{if(h.t==='hunt'&&h.team!==x.team&&h.hbK>0)huntBoost(h)});if(x.t==='soul'){sp=sp.filter(l=>!(l.t==='wisp'&&l.own===x.id));uz=uz.filter(z=>z.own!==x.id)}if(x.t!=='wisp'){sp.filter(g=>g.t==='soul'&&cheb(g.r,g.c,x.r,x.c)<=3).forEach(g=>{if(!SIM&&typeof playFx==='function')playFx([{f:'proj',e:'💀',a:[x.r,x.c],b:[g.r,g.c],ms:1000,size:.75,op:.55,arc:.5,par:1}]).catch(()=>{});const sdd=(!g.cln&&curAtk===g&&bxOf(g)==='soul1')?2:1;g.sl=Math.min(10,(g.sl||0)+sdd);if(!g.cln)g.chg=awK(g,T.soul.cr,Math.round((g.chg+sdd)*1e4)/1e4);logm+=' Soul Spirit collected a Soul ('+g.sl+'/5).'})}if(x.t==='factory'&&bars.some(b=>b.fwall&&b.own===x.id)){bars=bars.filter(b=>!(b.fwall&&b.own===x.id));logm+=' Factory Spirit fell, so its Scrap Metal wall was removed.'}if(x.t==='royal'&&doms.some(d=>d.own===x.id)){const gone=doms.filter(d=>d.own===x.id);gone.forEach(d=>{bars=bars.filter(b=>b.dom!==d.id)});doms=doms.filter(d=>d.own!==x.id);logm+=' Royal Spirit fell, so the Dueling Domain vanished.'}if(x.t==='lemming'&&sp.some(g=>g.id===x.own))jars.push({r:x.r,c:x.c,team:x.team,lem:x.own});if(x.t==='grizzy')jars=jars.filter(j=>j.lem!==x.id);if(x.t!=='lemming')dead[x.team].push(x);if(x.t==='grizzy')sp=sp.filter(l=>!(l.t==='lemming'&&l.own===x.id));if(x.t==='totem')sp.forEach(a=>{if(a.cby===x.id){a.curse=0;a.cby=0}});sp.forEach(a=>{if(a.ast&&a.asrc===x.id){a.ast=0;a.asrc=0;a.fr=0;logm+=' The summoned enemy fell, so Angel Spirit is free.'}});if(x.cln){clnReset(x,'clone');x.t='clone';x.cln=0;x.max=1;x.rd=0;x.cgain=0}}
+function kill(x){if(!sp.includes(x))return;if(!SIM&&x.team===mySide&&x.t!=='wisp'&&x.t!=='lemming'&&x.t!=='ally')gq.lost++;if(x.team!==mySide&&x.t!=='wisp'&&x.t!=='lemming'&&qOK()){qEv('kill');qEv('kill_'+x.t);if(online)qEv('okill');gq.tk++;if(gq.tk===3)qEv('combo3');if(!gq.fb&&gq.tn<=5){gq.fb=1;qEv('fblood')}}bxKill(x);if(x.t==='wisp'&&x.awk){const so=sp.find(y=>y.id===x.own);if(so)so.hp=Math.min(so.max,Math.round((so.hp+.5)*100)/100)}sp=sp.filter(s=>s!==x);sp.forEach(h=>{if(h.t==='hunt'&&h.team!==x.team&&h.hbK>0)huntBoost(h)});if(x.t==='soul'){sp=sp.filter(l=>!(l.t==='wisp'&&l.own===x.id));uz=uz.filter(z=>z.own!==x.id)}if(x.t!=='wisp'){sp.filter(g=>g.t==='soul'&&cheb(g.r,g.c,x.r,x.c)<=3).forEach(g=>{if(!SIM&&typeof playFx==='function')playFx([{f:'proj',e:'💀',a:[x.r,x.c],b:[g.r,g.c],ms:1000,size:.75,op:.55,arc:.5,par:1}]).catch(()=>{});const sdd=(!g.cln&&curAtk===g&&bxOf(g)==='soul1')?2:1;g.sl=Math.min(10,(g.sl||0)+sdd);if(!g.cln)g.chg=awK(g,T.soul.cr,Math.round((g.chg+sdd)*1e4)/1e4);logm+=' Soul Spirit collected a Soul ('+g.sl+'/5).'})}if(x.t==='factory'&&bars.some(b=>b.fwall&&b.own===x.id)){bars=bars.filter(b=>!(b.fwall&&b.own===x.id));logm+=' Factory Spirit fell, so its Scrap Metal wall was removed.'}if(x.t==='royal'&&doms.some(d=>d.own===x.id)){const gone=doms.filter(d=>d.own===x.id);gone.forEach(d=>{bars=bars.filter(b=>b.dom!==d.id)});doms=doms.filter(d=>d.own!==x.id);logm+=' Royal Spirit fell, so the Dueling Domain vanished.'}if(x.t==='lemming'&&sp.some(g=>g.id===x.own))jars.push({r:x.r,c:x.c,team:x.team,lem:x.own});if(x.t==='grizzy')jars=jars.filter(j=>j.lem!==x.id);if(x.t!=='lemming')dead[x.team].push(x);if(x.t==='grizzy')sp=sp.filter(l=>!(l.t==='lemming'&&l.own===x.id));if(x.t==='totem')sp.forEach(a=>{if(a.cby===x.id){a.curse=0;a.cby=0}});sp.forEach(a=>{if(a.ast&&a.asrc===x.id){a.ast=0;a.asrc=0;a.fr=0;logm+=' The summoned enemy fell, so Angel Spirit is free.'}});if(x.cln){clnReset(x,'clone');x.t='clone';x.cln=0;x.max=1;x.rd=0;x.cgain=0}}
 let domT={},seenDoms=new Set(),curAtk=null,aceMsg='',CRAZY=false,SPEEDX=false,CUSTOM=false,BXS={blue:{},red:{}},NOBX=false,inSup=false,lbMsg='',doms=[],lockId=0,extraLeft=0,contTurn=0;
 function rumble(delay){try{if(REDUCE())return;const w=document.querySelector('.wrap');if(!w||!w.animate)return;const fr=[];for(let i=0;i<14;i++){const a=(i%2?1:-1)*Math.max(1.5,9-i*.55);fr.push({transform:'translate('+a+'px,'+((i%3-1)*4)+'px)'})}fr.push({transform:'none'});w.animate(fr,{duration:900,delay:delay||0,easing:'linear'})}catch(e){}}
 function czRun(fn,reset){
@@ -1428,7 +1428,7 @@ function czRun(fn,reset){
   try{return fn()}finally{phSrc=null;sp.forEach(x=>{if(pre.has(x.id)){const d=x.chg-pre.get(x.id);if(d>0)x.chg=Math.min(SD(x).cr,Math.round((pre.get(x.id)+2*d)*1e4)/1e4)}})}
 }
 let lastDealt=0,superDealt=0;
-function hit(x,dm,self){if(dm>0&&(x.t==='ally'||x.hf))x.idl=0;
+function hit(x,dm,self){if(dm>0&&!self&&!SIM&&x.team===mySide)gq.dmg=1;if(dm>0&&(x.t==='ally'||x.hf))x.idl=0;
   dm=Math.round(dm*2)/2;
   if(dm>0&&!self){if(curAtk&&curAtk.team!==x.team&&arrays.some(a=>a.big&&a.team===x.team&&cheb(curAtk.r,curAtk.c,a.r,a.c)<=2))dm=Math.max(.5,Math.round(dm*.5*2)/2);if(x.t==='totem'&&x.seal&&sp.some(e=>e.cby===x.id&&e.curse>0))dm=Math.max(.5,Math.round(dm*.5*2)/2);if(curAtk&&inSup&&curAtk.t==='grizzy'&&curAtk.aw>0&&curAtk.team!==x.team)dm+=1}
   if(!self&&curAtk&&curAtk.wk>0&&curAtk.team!==x.team)dm=Math.max(0,dm-.5);
@@ -1551,7 +1551,7 @@ function doAttack0(s,tg){
   if(s.t==='hunt'){logm+=miss>0?' It was missing '+fmt(miss)+' HP, so Hunt Spirit dealt +'+fmt(miss)+' bonus damage.':'';if(s.inv&&dl>0){if(s.hax>0){s.hax--;if(s.hax<=0){s.inv=0;logm+=' Hunt Spirit became visible again.'}else logm+=' Hunt Spirit stays hidden ('+s.hax+' attack'+(s.hax>1?'s':'')+' left).'}else{s.inv=0;logm+=' Hunt Spirit became visible again.'}}if(s.sf){s.sf=0;if(bxOf(s)==='hunt2'&&dl>0&&sp.includes(s)){const h0=s.hp;s.hp=Math.min(s.max,Math.round((s.hp+dl)*2)/2);if(s.hp>h0)logm+=' Survival Factor: Hunt Spirit healed '+fmt(s.hp-h0)+' HP.'}}}
   if(s.t==='business'){const hl3=s.rage>=3;if(hl3)s.hp=Math.min(s.max,s.hp+Math.min(1,dl));s.rage=Math.min(s.r4?4:3,s.rage+1);s.hot=1;logm+=' Business Spirit gained a Rage Bar ('+s.rage+'/3)'+(hl3?' and healed '+fmt(Math.min(1,dl))+' HP':'')+'.'}
   if(T[s.t].el&&!s.cln){s.chg=awK(s,T[s.t].cr,s.chg+dl);if(s.t==='toast'){if(cs){s.hits=0;if(kb(e,s.r,s.c))logm+=' The blast knocked it back 1 block.';if(killed&&bxOf(s)==='toast1'){s.hits=2;logm+=' Calling Seconds: Toast Spirit gained a new Charged Shot.'}}else s.hits++}}
-  if(s.t==='ice'&&!killed&&!e.inv&&!e.ace&&!e.ablk&&!e.fb.includes(s.id)){e.fr=1;e.fb.push(s.id)}
+  if(s.t==='ice'&&!killed&&!e.inv&&!e.ace&&!e.ablk&&!e.fb.includes(s.id)){e.fr=1;e.fb.push(s.id);if(s.team===mySide&&qOK())qEv('freeze')}
   if(s.t==='bomb'){
     sp.filter(x=>x.team!==s.team&&x!==e&&cheb(x.r,x.c,ep[0],ep[1])<=1).forEach(x=>hit(x,1));
     if(!killed&&!e.ablk&&!e.ace&&!e.inv){const nr=e.r+Math.sign(e.r-s.r),nc=e.c+Math.sign(e.c-s.c);if(on(nr,nc)&&!blk(nr,nc)){e.r=nr;e.c=nc}}
@@ -1562,7 +1562,7 @@ function doAttack0(s,tg){
     else if(tg.hunt){if(killed){s.r=ep[0];s.c=ep[1];logm+=' Hunt Spirit landed on its square.'}else if(tg.k>=2&&!blk(tg.mid[0],tg.mid[1])){s.r=tg.mid[0];s.c=tg.mid[1];logm+=' Hunt Spirit landed beside it.'}}
     else if(tg.slide&&!killed){s.r=tg.mid[0];s.c=tg.mid[1]}
     else if(killed&&(T[s.t].el?(tg.k===1&&!(s.t==='alien'&&s.sky>0)):!((s.t==='dart'||s.t==='ally')&&tg.k>=2))){s.r=ep[0];s.c=ep[1];logm+=' '+T[s.t].n+' took its square.'}
-    if(s.t==='heal')sp.filter(x=>x.team===s.team&&x!==s&&!x.rev&&cheb(x.r,x.c,s.r,s.c)<=1).forEach(x=>x.hp=Math.min(x.max,x.hp+1));
+    if(s.t==='heal')sp.filter(x=>x.team===s.team&&x!==s&&!x.rev&&cheb(x.r,x.c,s.r,s.c)<=1).forEach(x=>{const h0=x.hp;x.hp=Math.min(x.max,x.hp+1);const g=x.hp-h0;if(g>0&&s.team===mySide&&qOK())qEv('healhp',g)});
     s.fresh=0;
   }
   if((s.t==='electro'||s.t==='volt')&&sp.includes(s)){
@@ -1576,6 +1576,7 @@ function doAttack0(s,tg){
   }
 }
 function doRevive(s,d){
+  if(s.team===mySide&&qOK())qEv('revive');
   dead[s.team]=dead[s.team].filter(x=>x!==d);
   if(d.t==='grizzy'){d.lem=3;d.dice=0}
   Object.assign(d,{vd:.5,hp:.5,sh:0,rev:1,fresh:1,fr:0,fb:[],r:d.sr,c:d.sc,ps:0,dm:0,pt:0,mk:0,ast:0,asrc:0,curse:0,cby:0,ph:[]});
@@ -1648,11 +1649,11 @@ function settle(){
   if(jarPickup())logm+=' An ally drank the cocoa and healed 3 HP.';
   {const rp=relicPickup(false);if(rp)logm+=' G&L Spirit collected a fallen Lemming and reloaded.'}
   sp.forEach(x=>{if(x.team===turn){if(x.t==='volt'){if(x.vz)x.vz=0;else x.vd=Math.min(2,(x.vd||.5)+.5)}if(x.spb>0)x.spb--;if(x.nm>0)x.nm--;if(x.rgm>0)x.rgm--;if(x.tb>0)x.tb--;if(x.wk>0)x.wk--;if(x.bxrT>0)x.bxrT--;if(x.cfT>0)x.cfT--;if(x.hbT>0){x.hbT--;if(!x.hbT)x.hbK=0}}});
-  sp.forEach(x=>{x.pt=0;x.au=0});turn=turn==='blue'?'red':'blue';lockId=0;extraLeft=0;grpDone=null;grpActor=null;
+  sp.forEach(x=>{x.pt=0;x.au=0});turn=turn==='blue'?'red':'blue';if(!SIM)try{gq.tn++;gq.tk=0;if(gq.n0>1&&!gq.one&&sp.filter(x=>x.team===mySide&&x.t!=='wisp'&&x.t!=='lemming'&&x.t!=='ally').length===1)gq.one=1}catch(e){}lockId=0;extraLeft=0;grpDone=null;grpActor=null;
   {const lr=lemReload();if(lr)logm+=' '+lr+' Lemming'+(lr>1?'s were':' was')+' reloaded and healed G&L Spirit.';sp.filter(x=>x.t==='grizzy').forEach(grzRoll)}
   czRun(()=>{sp.filter(x=>x.t==='blog'&&!x.cln&&x.team===turn).forEach(x=>{const n=sp.filter(e=>e.team!==x.team&&cheb(e.r,e.c,x.r,x.c)<=2).length*.5;if(n)x.chg=awK(x,T.blog.cr,Math.round((x.chg+n)*1e4)/1e4)})});
   czRun(()=>{sp.filter(x=>x.t==='royal'&&!x.cln&&x.team===turn&&sp.some(a=>a.team===x.team&&a!==x&&cheb(a.r,a.c,x.r,x.c)<=1)).forEach(x=>{x.chg=awK(x,T.royal.cr,x.chg+1)})});
-  sp.filter(x=>x.t==='angel'&&!x.cln&&x.team===turn&&x.hp<x.max&&(x.spw||0)<2&&bxOf(x)==='angel2'&&sp.some(a=>a.team===x.team&&a!==x&&cheb(a.r,a.c,x.r,x.c)<=1)).forEach(x=>{const h=Math.min(.5,x.max-x.hp,2-(x.spw||0));x.hp=Math.round((x.hp+h)*100)/100;x.spw=(x.spw||0)+h;logm+=' Symbol of Power: Angel Spirit healed '+fmt(h)+' HP.'});
+  sp.filter(x=>x.t==='angel'&&!x.cln&&x.team===turn&&x.hp<x.max&&x.hp<2&&bxOf(x)==='angel2'&&sp.some(a=>a.team===x.team&&a!==x&&cheb(a.r,a.c,x.r,x.c)<=1)).forEach(x=>{const h=Math.min(.5,x.max-x.hp,2-x.hp);if(h<=0)return;x.hp=Math.round((x.hp+h)*100)/100;logm+=' Symbol of Power: Angel Spirit healed '+fmt(h)+' HP.'});
   sp.forEach(x=>{if(x.team===turn&&x.rd)x.rd=0});
   sp.forEach(x=>{if(x.t==='factory'&&x.team===turn)x.rg=Math.min(3,(x.rg||0)+1)});
   czRun(()=>{clOwn=1;try{sp.filter(x=>(x.t==='clone'||x.cln)&&x.team===turn).forEach(x=>{x.chg=awK(x,3,Math.round((x.chg+1)*1e4)/1e4)})}finally{clOwn=0}});
@@ -2469,6 +2470,7 @@ $('newsBox').addEventListener('click',e=>{if(e.target===$('newsBox'))$('newsBox'
 setTimeout(()=>{try{$('newsBtn').style.display='block';updNewsDot()}catch(e){}},0);
 const updXp=()=>{try{$('xpTog').textContent=CUSTOM?'XP: Off (Custom Mode)':'XP: '+(XPON?'On':'Off (no XP, no Spirit Coins)')}catch(e){}};
 let learn=null,learnHost=false;
+var gq={tn:0,tk:0,lost:0,dmg:0,one:0,fb:0,std:0,n0:0};const STDQ=new Set(['fire','ice','nature','shield','heal','wind','electro','dart','bomb','revive']);
 const show=id=>{try{DR=null;clearGhosts()}catch(e){}try{updCoins()}catch(e){}
   try{musicScreen(id)}catch(e){}
   try{const h=id==='elite'&&online&&isHost;$('xpRow').style.display=h?'':'none';$('xpNote').style.display=h?'':'none';updXp()}catch(e){}
@@ -2531,6 +2533,7 @@ function bxRecv(d){
 }
 function bxStart0(){
   startGame0();try{qTeam=sp.filter(x=>x.team===mySide&&T[x.t].el).map(x=>x.t)}catch(e){qTeam=[]}
+  try{const mt=sp.filter(x=>x.team===mySide);gq.n0=mt.length;gq.std=mt.every(x=>STDQ.has(x.t))?1:0}catch(e){}
   if(online){setTimeout(()=>{const d=lastRD;if(d&&d.status==='game'&&d.game&&d.by!==cid&&(d.seq||0)>appliedSeq){appliedSeq=d.seq;try{recvFx(d.game,[])}catch(e){}}},60)}
 }
 function bxFinish(){
@@ -3034,15 +3037,15 @@ const cTag=n=>' +'+cMult(n)+' Spirit Coins'+(boostApplies()?' (2\u00D7 boost)':'
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const qN=t=>T[t].n;
 const QE=[].concat(
- [['game',1,'Finish 1 game against the computer or online'],['game',2,'Finish 2 games against the computer or online'],['aiwin',1,'Beat the computer on any level'],['aiwin_easy',1,'Beat the Easy computer'],['aiwin_medium',1,'Beat the Medium computer'],['kill',3,'Defeat 3 enemy spirits'],['kill',4,'Defeat 4 enemy spirits'],['kill',5,'Defeat 5 enemy spirits'],['kill',6,'Defeat 6 enemy spirits'],['super',1,'Use 1 Super'],['super',2,'Use 2 Supers'],['super',3,'Use 3 Supers'],['onplay',1,'Finish 1 online game']].map(a=>({ev:a[0],g:a[1],t:a[2]})),
+ [['game',1,'Finish 1 game against the computer or online'],['game',2,'Finish 2 games against the computer or online'],['aiwin',1,'Beat the computer on any level'],['aiwin_easy',1,'Beat the Easy computer'],['aiwin_medium',1,'Beat the Medium computer'],['kill',3,'Defeat 3 enemy spirits'],['kill',4,'Defeat 4 enemy spirits'],['kill',5,'Defeat 5 enemy spirits'],['kill',6,'Defeat 6 enemy spirits'],['super',1,'Use 1 Super'],['super',2,'Use 2 Supers'],['super',3,'Use 3 Supers'],['onplay',1,'Finish 1 online game'],['onplay',2,'Finish 2 online games'],['healhp',3,'Heal 3 HP on your team with Heal Spirit'],['revive',1,'Bring back a defeated spirit with Revive Spirit'],['kbk',5,'Knock back 5 enemy spirits'],['freeze',2,'Freeze 2 enemies with Ice Spirit'],['okill',3,'Defeat 3 enemy spirits in online games'],['osuper',2,'Use 2 Supers in online games']].map(a=>({ev:a[0],g:a[1],t:a[2]})),
  ELO.map(t=>({ev:'play_'+t,g:1,t:'Finish a game with '+qN(t)+' on your team'})),
  ELO.map(t=>({ev:'kill_'+t,g:1,t:'Defeat an enemy '+qN(t)}))).map((q,i)=>Object.assign(q,{id:'e'+i}));
 const QM=[].concat(
- [['onwin',1,'Win 1 online game'],['onwin',2,'Win 2 online games'],['aiwin',2,'Beat the computer 2 times'],['aiwin',3,'Beat the computer 3 times'],['aiwin_hard',1,'Beat the Hard computer'],['aiwin_hard',2,'Beat the Hard computer 2 times'],['mwin',1,'Clear a Mastery League level'],['mwin',2,'Clear 2 Mastery League levels'],['kill',10,'Defeat 10 enemy spirits'],['kill',12,'Defeat 12 enemy spirits'],['kill',15,'Defeat 15 enemy spirits'],['kill',20,'Defeat 20 enemy spirits'],['super',4,'Use 4 Supers'],['super',5,'Use 5 Supers'],['super',6,'Use 6 Supers'],['super',8,'Use 8 Supers'],['game',3,'Finish 3 games against the computer or online'],['game',4,'Finish 4 games against the computer or online']].map(a=>({ev:a[0],g:a[1],t:a[2]})),
+ [['onwin',1,'Win 1 online game'],['onwin',2,'Win 2 online games'],['aiwin',2,'Beat the computer 2 times'],['aiwin',3,'Beat the computer 3 times'],['aiwin_hard',1,'Beat the Hard computer'],['aiwin_hard',2,'Beat the Hard computer 2 times'],['mwin',1,'Clear a Mastery League level'],['mwin',2,'Clear 2 Mastery League levels'],['kill',10,'Defeat 10 enemy spirits'],['kill',12,'Defeat 12 enemy spirits'],['kill',15,'Defeat 15 enemy spirits'],['kill',20,'Defeat 20 enemy spirits'],['super',4,'Use 4 Supers'],['super',5,'Use 5 Supers'],['super',6,'Use 6 Supers'],['super',8,'Use 8 Supers'],['game',3,'Finish 3 games against the computer or online'],['game',4,'Finish 4 games against the computer or online'],['flaw',1,'Win a game without losing a single spirit'],['fblood',1,'Defeat an enemy within your first 3 turns'],['stdwin',1,'Win a game using only Standard spirits'],['healhp',6,'Heal 6 HP on your team with Heal Spirit'],['kbk',10,'Knock back 10 enemy spirits'],['freeze',4,'Freeze 4 enemies with Ice Spirit'],['revive',2,'Bring back 2 defeated spirits with Revive Spirit'],['hfast',1,'Beat the Hard computer in 10 turns or fewer'],['okill',8,'Defeat 8 enemy spirits in online games'],['osuper',4,'Use 4 Supers in online games'],['oflaw',1,'Win an online game without losing a spirit'],['ofast',1,'Win an online game in 10 turns or fewer']].map(a=>({ev:a[0],g:a[1],t:a[2]})),
  ELO.map(t=>({ev:'win_'+t,g:1,t:'Win a game with '+qN(t)+' on your team'})),
  ELO.map(t=>({ev:'super_'+t,g:1,t:'Use '+qN(t)+'\u2019s Super'}))).map((q,i)=>Object.assign(q,{id:'m'+i}));
 const QW=[].concat(
- [['onwin',5,'Win 5 online games'],['onwin',7,'Win 7 online games'],['aiwin_hard',5,'Beat the Hard computer 5 times'],['aiwin_hard',8,'Beat the Hard computer 8 times'],['aiwin',12,'Beat the computer 12 times'],['mwin',6,'Clear 6 Mastery League levels'],['mwin',10,'Clear 10 Mastery League levels'],['kill',40,'Defeat 40 enemy spirits'],['kill',60,'Defeat 60 enemy spirits'],['super',25,'Use 25 Supers'],['super',35,'Use 35 Supers'],['game',15,'Finish 15 games against the computer or online']].map(a=>({ev:a[0],g:a[1],t:a[2]})),
+ [['onwin',5,'Win 5 online games'],['onwin',7,'Win 7 online games'],['aiwin_hard',5,'Beat the Hard computer 5 times'],['aiwin_hard',8,'Beat the Hard computer 8 times'],['aiwin',12,'Beat the computer 12 times'],['mwin',6,'Clear 6 Mastery League levels'],['mwin',10,'Clear 10 Mastery League levels'],['kill',40,'Defeat 40 enemy spirits'],['kill',60,'Defeat 60 enemy spirits'],['super',25,'Use 25 Supers'],['super',35,'Use 35 Supers'],['game',15,'Finish 15 games against the computer or online'],['combo3',1,'Defeat 3 enemies in a single turn'],['perf',1,'Win a game without any of your spirits taking damage'],['comeb',1,'Win a game after being down to your last spirit'],['stdwin',3,'Win 3 games using only Standard spirits'],['hfast',3,'Beat the Hard computer in 10 turns or fewer, 3 times'],['operf',1,'Win an online game without any of your spirits taking damage'],['oflaw',3,'Win 3 online games without losing a spirit'],['onstreak',3,'Win 3 online games in a row'],['okill',25,'Defeat 25 enemy spirits in online games'],['osuper',12,'Use 12 Supers in online games'],['kbk',30,'Knock back 30 enemy spirits'],['healhp',20,'Heal 20 HP on your team with Heal Spirit']].map(a=>({ev:a[0],g:a[1],t:a[2]})),
  ELO.map(t=>({ev:'win_'+t,g:4,t:'Win 4 games with '+qN(t)+' on your team'})),
  ELO.map(t=>({ev:'super_'+t,g:8,t:'Use '+qN(t)+'\u2019s Super 8 times'})),
  ELO.map(t=>({ev:'kill_'+t,g:8,t:'Defeat 8 enemy '+qN(t)+'s'}))).map((q,i)=>Object.assign(q,{id:'w'+i}));
@@ -3064,7 +3067,8 @@ function qReroll(){
 const qOK=()=>!SIM&&!CUSTOM&&!learn&&(online||vsAI);
 function qToast(m){try{const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#2b2b3a;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:90vw;text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}catch(e){}}
 let qTeam=[];
-function qEnd(won){qEv('game');[...new Set(qTeam)].forEach(t=>{qEv('play_'+t);if(won)qEv('win_'+t)})}
+function qStreak(won){try{if(won){qEv('onstreak');return}const d=qToday();if(d.w.ev==='onstreak'&&!MST.st[d.key.w+'C']&&MST.st[d.key.w]){MST.st[d.key.w]=0;mSave();try{qRender($('qPanel'));qRender($('shQuests'))}catch(e){}}}catch(e){}}
+function qEnd(won){qEv('game');if(won){const fl=gq.lost===0,pf=!gq.dmg,fs=gq.tn<=20;if(fl)qEv('flaw');if(pf)qEv('perf');if(gq.one)qEv('comeb');if(gq.std)qEv('stdwin');if(vsAI&&!online&&aiLevel==='hard'&&fs)qEv('hfast');if(online){if(fl)qEv('oflaw');if(pf)qEv('operf');if(fs)qEv('ofast')}}[...new Set(qTeam)].forEach(t=>{qEv('play_'+t);if(won)qEv('win_'+t)})}
 function qEv(ev,n){
   if(SIM)return;n=n||1;MST.st=MST.st||{};if(BDC.includes(ev)){MST.st['bc_'+ev]=(MST.st['bc_'+ev]||0)+n;try{mSaveLocal()}catch(e){}bdSoon()}const day=qToday();let ch=false;
   for(const w of['e','m','w']){const q=day[w];if(q.ev!==ev)continue;const key=day.key[w];if(MST.st[key+'C'])continue;
@@ -3165,7 +3169,7 @@ const BXDEF={
  alex:[{id:'alex1',n:'Furiousness',d:'While Return Ace is active, Alex Spirit gets +1 speed.'},{id:'alex2',n:'Precise Aim',d:'After using the Super, Alex Spirit\u2019s next attack pierces every enemy in its line, hitting each one for the same damage as a normal attack.'}],
  eli:[{id:'eli1',n:'Vehicular Shrapnel',d:'When the Bugatti is wrecked it explodes, dealing 1 damage to every enemy in the 3\u00D73 around it. That damage does not charge the Super.'},{id:'eli2',n:'Revved Up',d:'If Bugatti Dynamics defeats an enemy, the Super is recharged right away so you can use it again.'}],
  magma:[{id:'magma1',n:'Extremely Tough Layers',d:'At 5 or more HP, enemies deal 50% less damage to Magma Spirit.'},{id:'magma2',n:'Rage of Fury',d:'At 3 HP or less, Magma Spirit gets +1 speed.'}],
- angel:[{id:'angel1',n:'Convergent Cause',d:'When the Super teleports an ally, Angel Spirit heals the same amount that ally was healed and charges his Super by it.'},{id:'angel2',n:'Symbol of Power',d:'While an ally is in the 3\u00D73 around Angel Spirit, he heals 0.5 HP each turn, up to 2 HP in total per game.'}],
+ angel:[{id:'angel1',n:'Convergent Cause',d:'When the Super teleports an ally, Angel Spirit heals the same amount that ally was healed and charges his Super by it.'},{id:'angel2',n:'Symbol of Power',d:'While an ally is in the 3\u00D73 around Angel Spirit, he heals 0.5 HP each turn, until he is back up to 2 HP. If he is hit down again, he heals again.'}],
  squid:[{id:'squid1',n:'Vampiricism',d:'Squid Spirit heals 1 HP when the ink of his Super wears off.'},{id:'squid2',n:'Deep Sea Pressure',d:'Enemies poisoned by Squid Spirit deal 0.5 less damage (never below 0.5).'}],
  lantern:[{id:'lantern1',n:'Aggravation',d:'While his light is on, Lantern Spirit takes 50% less damage.'},{id:'lantern2',n:'Energy Supplier',d:'Lantern Spirit and his allies get +1 speed while standing within the 5\u00D75 around one of your lamps.'}],
  alien:[{id:'alien1',n:'Advanced Protection',d:'While Alien Spirit is Primed, he takes 50% less damage.'},{id:'alien2',n:'Alienware',d:'Take to the Skies knocks every enemy in the 3\u00D73 around Alien Spirit back 1 block.'}],
@@ -4480,7 +4484,7 @@ async function loadAccount(){
 }
 async function recordOnline(won){
   if(resultSaved)return;resultSaved=true;
-  if(online&&!CUSTOM){qEnd(won);qEv('onplay');if(won)qEv('onwin')}
+  if(online&&!CUSTOM){qEnd(won);qEv('onplay');if(won)qEv('onwin');qStreak(won)}
   if(online){
     const mine0=mXP(),mod=CRAZY||SPEEDX;let txt='';
     if(CUSTOM)txt=' \u00B7 Custom Mode: no XP gained or lost and no Spirit Coins';
