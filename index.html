@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="sr-build" content="20261227124947">
+<meta name="sr-build" content="20261227152957">
 <meta charset="utf-8">
 <title>Spirit Royale (beta)</title>
 <meta name="claude:search" content="Spirit Royale (beta) is a two-player tactical board game on an 8 by 8 board. Blue and Red teams of elemental spirits move or attack one spirit per turn, and the last team standing wins. Played by passing one device back and forth. Similar to a chess-like hot-seat strategy game.">
@@ -574,7 +574,7 @@ fire:{n:'Flame Spirit',e:'🔥',k:'Damage Dealer',hp:2,dmg:2,rng:1,spd:1,note:'M
 ice:{n:'Frost Spirit',e:'❄️',k:'Denier',hp:1,dmg:1,rng:2,spd:1,note:'Freezes an enemy for 1 turn when damaging it, once per enemy. Hitting from 2 blocks away, he slides in beside the target.'},
 nature:{n:'Nature Spirit',e:'🌿',k:'Assassin',hp:3,dmg:1,rng:1,spd:1,note:'Charge: hit an enemy exactly 2 blocks away for 2 damage and close in.'},
 shield:{n:'Shield Spirit',e:'🛡️',k:'Tank',hp:2,sh:1,dmg:1,rng:2,spd:1,note:'Shield HP absorbs a whole hit. Attacks diagonally. First action: speed 2.'},
-wind:{n:'Wind Spirit',e:'🌬️',k:'Denier',hp:3,dmg:.5,rng:3,spd:1,note:'Lore: Wind Spirit is Nature Spirit\u2019s cousin twice removed. He was known for his parties, as he explained, and got a little too involved, leading to his becoming a spirit. Trait: his attacks knock enemies out of their place! Attack: pierces every enemy in a straight line up to 3 blocks away, dealing 0.5 damage to each at any range. Every enemy he hits is knocked back 1 block (if possible), on every attack.'},
+wind:{n:'Wind Spirit',e:'🌬️',k:'Denier',hp:2,dmg:1,rng:3,spd:1,note:'Lore: Wind Spirit is Nature Spirit\u2019s cousin twice removed. He was known for his parties, as he explained, and got a little too involved, leading to his becoming a spirit. Trait: his attacks knock enemies out of their place! Attack: pierces every enemy in a straight line up to 3 blocks away, dealing 1 damage to each at any range. Every enemy he hits is knocked back 1 block (if possible), on every attack.'},
 heal:{n:'Heal Spirit',e:'💚',k:'Support',hp:4,dmg:1,rng:1,spd:1,note:'Heals adjacent allies by 1 HP whenever he damages an enemy.'},
 electro:{n:'Electric Spirit',e:'⚡',k:'Denier',hp:1,dmg:1,rng:2,spd:2,note:'Moves up to 2 squares through empty squares. Attacks as if he took one step and then another, so it reaches queen lines and knight jumps up to 2 squares away, but only through empty squares: an ally, enemy or barrier on the way blocks it. After a hit, chains to 1 enemy adjacent to the target.'},
 ally:{n:'Ally Spirit',e:'🎯',k:'Mastery · Ally',hp:3,dmg:1,rng:2,spd:1,note:'Exclusive to the Mastery League: a sturdy training dummy that fights beside the spirit you are mastering. Plain ranged attack, 2 blocks, and he does not take the square of an enemy slain from 2+ blocks away. Trait: after 3 turns of not attacking an enemy or being attacked, he heals 0.5 HP each turn until he is back to 3 HP. No Super.'},
@@ -2400,8 +2400,11 @@ const NEWS=[
  {ts:Date.parse('2026-12-23T22:00:00-06:00'),title:'More Boost Powers and the Boost Power Box',body:['Every Elite and Exclusive now has 2 Boost Powers to choose from (40 in total). Open a spirit in your Inventory to see its screen, then tap Boost Powers to buy and equip them. The new Boost Power Box in the Shop costs 35 Spirit Coins and gives a random Boost Power for a random spirit, and Resource Boxes can now give one too (45 possible rewards). If you get a power for a spirit you have not unlocked yet, it shows up as "1 Boost Power unlocked" on that spirit.']},
  {ts:Date.parse('2026-12-27T11:00:00-06:00'),title:'New: Spirit Info and Learn',body:['The Journal button is now Spirit Info, which holds the Journal and a new mode called Learn. In Learn you pick any spirit (even ones you have not unlocked) and try it on an open field with no barriers, against a 99 HP Ally Spirit. You start on d1 and the Ally Spirit is on d4.','The Ally Spirit can be Passive (it never moves or attacks, and you get unlimited turns) or Hostile (it moves and attacks and you take turns). Tap the button under the board to switch. You can also Fill Super, Reset the field or Change spirit. Learn gives no XP, Spirit Coins or quest progress, and enemy info is fully visible.']},
  {ts:Date.parse('2026-12-27T09:30:00-06:00'),title:'Bigger Potion storage',body:['You can now store up to 5 Potions instead of 3 (you can still use up to 3 in one Mastery League game).']},
+ {ts:Date.parse('2026-12-27T15:00:00-06:00'),title:'Better Spirit Box odds',body:['Spirit Boxes now have a 1 in 7 chance to unlock the spirit, for both Elites and Exclusives.']},
  {ts:Date.parse('2026-12-27T09:20:00-06:00'),title:'New Resource Box odds',body:['The Resource Box now has exactly 55 possible outcomes, and rarer rewards take fewer of them. 1 in 55 each: 100 Spirit Coins, a random Awakening and a Mastery Scroll. 2 in 55 each: 75 Spirit Coins, a Boost Power, a Special Ticket and a Spirit Ticket. 3 in 55 each: 50 Spirit Coins, a Mastery Key, a 2\u00D7 XP Boost and a 2\u00D7 Spirit Coin Boost. 4 in 55 each: 30 Spirit Coins, 20 Spirit Coins and an Ally Spirit. 5 in 55 each: 10 Spirit Coins, 5 Spirit Coins, a Potion and a Ban Emblem.']},
  {ts:Date.parse('2026-12-27T00:10:00-06:00'),title:'Wind Spirit in Mastery League',body:['Wind Spirit now appears in the Mastery League enemy teams, joining the roster right after Heal Spirit, so it shows up in the later levels of every rank.']},
+ {ts:Date.parse('2026-12-27T15:35:00-06:00'),title:'Awakening Box is rarer',body:['The Awakening Box now shows up in the Shop on about 1 day in 10 (it was about 3 in 10).']},
+ {ts:Date.parse('2026-12-27T15:20:00-06:00'),title:'Wind Spirit: more damage, less HP',body:['Wind Spirit now deals 1 damage at every range (up from 0.5), but his HP is now 2 (down from 3). The knockback is unchanged.']},
  {ts:Date.parse('2026-12-27T00:05:00-06:00'),title:'Wind Spirit rebalanced',body:['Wind Spirit now deals 0.5 damage at every range, and every enemy he hits is knocked back 1 block on every attack. He no longer deals bonus damage or knocks enemies 2 blocks at point-blank range, and the knockback has no warm-up.']},
  {ts:Date.parse('2026-12-26T23:45:00-06:00'),title:'Wind Spirit in Mastery League',body:['The enemy teams in the later Mastery League levels that used to have 2 Heal Spirits now have 1 Heal Spirit and 1 Wind Spirit instead.']},
  {ts:Date.parse('2026-12-26T23:30:00-06:00'),title:'Red\u2019s back row is mirrored',body:['Red now has Bomb on the h file and Revive on the a file, mirroring Blue. Wind Spirit always sits on the square next to the Bomb (b for Blue, g for Red).']},
@@ -2986,7 +2989,7 @@ function mAward(n){if(n>0&&xOn())n=Math.floor(n*2);if(n>=0)MST.bonus=mBonus()+n;
 const isUnl=t=>!ELO.includes(t)||FREE.includes(t)||!!(MST.unl&&MST.unl[t]);
 const owned=()=>LOCKABLE.filter(t=>MST.unl&&MST.unl[t]).length;
 const fragNeed=t=>EXC[t]?4:3,fragOf=t=>0,fragPrice=t=>50,unlockCost=t=>1;
-const TK_REFUND=15,TK_WIN=3/19;
+const TK_REFUND=15,TK_WIN=1/7;
 const tkOf=t=>Math.max(0,((MST.tkG&&MST.tkG[t])||0)-((MST.tkU&&MST.tkU[t])||0));
 const tkAdd=t=>{MST.tkG=MST.tkG||{};MST.tkG[t]=(MST.tkG[t]||0)+1};
 const tkUse=t=>{MST.tkU=MST.tkU||{};MST.tkU[t]=(MST.tkU[t]||0)+1};
@@ -3109,7 +3112,7 @@ const spMix=(h,k)=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f
 let spMsg={};
 function spRedeem(t,sp2,free){
   const own=isUnl(t);if(!free){if(own&&sp2)return;if(sp2){if(stInv()<1)return;RB_ITEMS.stk.rem()}else{if(tkOf(t)<1)return;tkUse(t)}}
-  const ex=!!EXC[t],odds=9;
+  const ex=!!EXC[t],odds=7;
   const hit=Math.random()<1/odds;
   if(hit&&own){if(stInv()<RB_ITEMS.stk.cap){RB_ITEMS.stk.add();mSave();spMsg[t]='You already own it, so you got a Special Ticket!';renderSpBoxes();showResChest({ic:'\uD83C\uDFAB',title:'Special Ticket',sub:'You already own '+T[t].n+'. A Special Ticket opens any Spirit Box.'})}else{rbCoins(RB_ITEMS.stk.sal);mSave();spMsg[t]='You already own it and your Special Tickets are full, so you got '+RB_ITEMS.stk.sal+' Spirit Coins.';renderSpBoxes();updBal();showResChest({coin:1,title:'+'+RB_ITEMS.stk.sal+' Spirit Coins',sub:'You already own '+T[t].n+' and hold the most Special Tickets you can.'})}}
   else if(hit){MST.unl=MST.unl||{};MST.unl[t]=1;mSave();spMsg[t]='You unlocked '+T[t].n+'!';renderSpBoxes();showResChest({title:'You unlocked '+T[t].n+'!',sub:(ex?'Exclusive':'Elite')+' Spirit',icon:t})}
@@ -3270,7 +3273,7 @@ const awAvail=t=>!!AWK[t]&&((CUSTOM&&!mastery)||awOwn(t));
 const awAv=s=>!NOBX&&!!s&&!s.cln&&!!AWK[s.t]&&((BXS[s.team]||{})['AW:'+s.t]==='1');
 const awOn=s=>!!s&&!s.cln&&s.aw>0;
 const awDay=()=>Math.floor((Date.now()-6*36e5)/864e5);
-const awBoxToday=()=>{let x=(awDay()*2654435761+977)>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;x^=x>>>16;return (x>>>0)%10<3};
+const awBoxToday=()=>{let x=(awDay()*2654435761+977)>>>0;x^=x>>>13;x=Math.imul(x,1274126177)>>>0;x^=x>>>16;return (x>>>0)%10<1};
 const awBoxBought=()=>!!(MST.st&&MST.st['awb'+awDay()]);
 function awGiveRandom(){const pool=Object.keys(AWK).filter(t=>!awOwn(t));if(!pool.length)return null;const t=pool[Math.floor(Math.random()*pool.length)];MST.awG=MST.awG||{};MST.awG[t]=1;return t}
 let awBoxMsg='';
@@ -4288,7 +4291,7 @@ const JX={
  ice:{g:'Standard',tip:'Freeze a key enemy once, then use the 2-block attack to slide in beside it. He has 1 HP, so he is best used on the turn he is safe and then protected by allies.'},
  nature:{g:'Standard',tip:'A sturdy 3 HP front-liner. His charge hits an enemy exactly 2 blocks away for 2 damage and closes the gap, so keep one square of open space in front of him.'},
  shield:{g:'Standard',tip:'The shield absorbs one whole hit, even a big one. Move him 2 blocks on his first action to screen squishier spirits, and use his diagonal attack to hit enemies that cannot hit straight back.'},
- wind:{g:'Standard',tip:'His wind pierces every enemy in a line up to 3 blocks away for 0.5 damage each and shoves each one back 1 block, every single attack. He is a controller more than a damage dealer: use him to split enemy teams, pull Supers out of range, push foes off key squares and set up kills for Dart Spirit and the rest of your team.'},
+ wind:{g:'Standard',tip:'His wind pierces every enemy in a line up to 3 blocks away for 1 damage each and shoves each one back 1 block, every single attack. He only has 2 HP, so keep him behind your front line and use him to split enemy teams, pull Supers out of range, push foes off key squares and set up kills for Dart Spirit and the rest of your team.'},
  heal:{g:'Standard',tip:'Every time he damages an enemy, adjacent allies heal 1 HP. Keep him next to your damage dealers and let him pick off weakened enemies.'},
  electro:{g:'Standard',tip:'Fast and flexible: he moves 2 squares and strikes enemies 1 or 2 squares away (queen lines and knight jumps), but only through an empty square, so allies and barriers shield his targets. Each hit chains to a neighbor of the target. He has 1 HP, so strike, then hope to be out of reach.'},
  dart:{g:'Standard',tip:'Range 3 lets him attack from a distance. Because he does not take the square of enemies defeated from 2+ blocks away, he stays safely back after a kill.'},
